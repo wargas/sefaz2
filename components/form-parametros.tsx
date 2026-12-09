@@ -158,6 +158,19 @@ export function FormParametros({ params, changeValue }: Props) {
       </div>
 
       <div className="col-span-2">
+        <Label className={labelClass}>Incluso 1/3 de férias</Label>
+        <Select value={params.tercoFerias ? "S" : "N"} onValueChange={(v: any) => changeValue({ tercoFerias: v == "S" })}>
+          <SelectTrigger className="w-full">
+            <SelectValue placeholder="1/3 de férias" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="S">Sim</SelectItem>
+            <SelectItem value="N">Não</SelectItem>
+          </SelectContent>
+        </Select>
+      </div>
+
+      <div className="col-span-2">
         <Label className={labelClass}>Regime Previdência</Label>
         <Select value={params.regime_tributario} onValueChange={(v: any) => changeValue({ regime_tributario: String(v) })}>
           <SelectTrigger className="w-full">

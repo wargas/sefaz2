@@ -27,7 +27,8 @@ export function useHook() {
         quinquenios: 0,
         regime_tributario: '1',
         teto: config.tetoSTF * 0.9025,
-        abonoPermanencia: false
+        abonoPermanencia: false,
+        tercoFerias: false
     })
 
     const receitas = useMemo(() => {
@@ -43,7 +44,7 @@ export function useHook() {
 
         const quocienteDiasTrabalhados = params.diasTrabalhados / 30;
 
-        return [
+        const lista: Receita[] = [
             {
                 id: 'vencimento',
                 name: 'vencimento',
@@ -106,6 +107,22 @@ export function useHook() {
             },
             ...outrasReceitas
         ]
+
+        if (params.tercoFerias) {
+            const baseTerco = sumBy(lista.filter(r => r.grupo != 'indenizacao'), 'value')
+            lista.push({
+                id: 'terco-ferias',
+                name: '1/3 de férias',
+                ir: true,
+                saude: false,
+                previdencia: true,
+                teto: false,
+                value: baseTerco / 3,
+                grupo: "outras"
+            })
+        }
+
+        return lista
     }, [params, config, outrasReceitas])
 
     const bcSaude = useMemo(() => {

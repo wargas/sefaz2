@@ -53,7 +53,7 @@ export default function Home() {
           <CardContent className="p-0">
             <Table>
               <TableBody>
-                {['remuneracao', 'indenizacao'].map(grupo => ({ grupo, items: filter(receitas, { grupo }) })).map(({ grupo, items }) => <Fragment key={`grupo-r-${grupo}`}>
+                {['remuneracao', 'indenizacao', 'outras'].map(grupo => ({ grupo, items: filter(receitas, { grupo }) })).filter(({ grupo, items }) => grupo != 'outras' || items.some(i => i.value > 0)).map(({ grupo, items }) => <Fragment key={`grupo-r-${grupo}`}>
                   <TableRow >
                     <TableHead>{grupo.toUpperCase()}</TableHead>
                     <TableHead className="text-end font-bold">{formatNumber(sumBy(items, "value"))}</TableHead>
