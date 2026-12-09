@@ -12,7 +12,8 @@ const INITAL_STATE = {
     ir: true,
     saude: true,
     previdencia: true,
-    teto: true
+    teto: true,
+    grupo: 'remuneracao'
 } as Receita
 
 type Props = {
@@ -63,10 +64,6 @@ export function FormProventos({ children, onSave: onChange }: Props) {
                     <Label>
                         <Checkbox checked={receita.ir} onCheckedChange={c => changeValue({ ir: c as boolean })} />
                         Base cálculo do IR
-                    </Label>
-                    <Label>
-                        <Checkbox checked={receita.saude} onCheckedChange={c => changeValue({ saude: c as boolean })} />
-                        Base cálculo do IPM Saúde
                     </Label>
                     <Label>
                         <Checkbox checked={receita.previdencia} onCheckedChange={c => changeValue({ previdencia: c as boolean })} />
